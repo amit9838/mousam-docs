@@ -5,6 +5,7 @@ repo_name: mousam-docs
 edit_uri: edit/main/docs/
 theme:
   name: material
+  variant: modern
   logo: assets/mousam.svg
   favicon: assets/mousam.svg
   features:
