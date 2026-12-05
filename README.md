@@ -1,19 +1,11 @@
-# Mousam - Weather at a Glance
+# Mousam developer docs
 
-A modern, lightweight GTK4/Libadwaita-based desktop weather application for Linux that provides real-time weather information, detailed forecasts, and beautiful data visualizations using the free Open-Meteo API.
+Source of the developer documentation for [Mousam](https://github.com/amit9838/mousam), built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). The pages describe the app's code and architecture and should be updated together with it.
 
-**Current Version:** 1.4.0  
-**License:** GPLv3  
-**Repository:** https://github.com/amit9838/mousam  
-**Flathub Store:** https://flathub.org/en/apps/io.github.amit9838.mousam
-
-
-
-
-```
-    pip install mkdocs
-    mkdocs new .
-    mkdocs serve
-    mkdocs build
-    mkdocs gh-deploy
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+mkdocs serve        # preview at http://127.0.0.1:8000
+mkdocs build        # static site in site/
+mkdocs gh-deploy    # publish to GitHub Pages
 ```

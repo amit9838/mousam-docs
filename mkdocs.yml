@@ -1,9 +1,18 @@
-site_name: Mousam
+site_name: Mousam Developer Docs
+site_description: Architecture and developer documentation for the Mousam weather app
+repo_url: https://github.com/amit9838/mousam-docs
+repo_name: mousam-docs
+edit_uri: edit/main/docs/
 theme:
   name: material
   logo: assets/mousam.svg
   favicon: assets/mousam.svg
   features:
+    - navigation.top
+    - navigation.tracking
+    - toc.follow
+    - content.action.edit
+    - search.suggest
     - content.code.copy
     - content.code.select
 
@@ -28,12 +37,29 @@ theme:
         icon: material/brightness-4
         name: Switch to system preference
 
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
 nav:
   - Home: index.md
-  # - README: README.md
-  - Quick Start: QUICKSTART.md
-  - Architecture: ARCHITECTURE.md
-  - API Integration: API_INTEGRATION.md
-  - Developer Guide: DEVELOPER.md
-  - Integration: INTEGRATION.md
-  - Documentation Index: DOCUMENTATION_INDEX.md
+  - Getting started: getting-started.md
+  - How to…: how-to.md
+  - Architecture: architecture.md
+  - Core logic: core.md
+  - Data flow and threads: data-flow.md
+  - Data sources: data-sources.md
+  - Settings: settings.md
+  - Weather overview: overview.md
+  - Overview architecture: overview-architecture.md
+  - User interface: ui.md
+  - Testing: testing.md
+  - Packaging and release: packaging.md
+  - Contributing: contributing.md
