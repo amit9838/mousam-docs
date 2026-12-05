@@ -1,0 +1,1266 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Architecture and developer documentation for the Mousam weather app">
+      
+      
+      
+      
+        <link rel="prev" href="../overview/">
+      
+      
+        <link rel="next" href="../ui/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mousam.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Overview architecture - Mousam Developer Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#weather-overview-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Mousam Developer Docs" class="md-header__button md-logo" aria-label="Mousam Developer Docs" data-md-component="logo">
+      
+  <img src="../assets/mousam.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mousam Developer Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/amit9838/mousam-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mousam-docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Mousam Developer Docs" class="md-nav__button md-logo" aria-label="Mousam Developer Docs" data-md-component="logo">
+      
+  <img src="../assets/mousam.svg" alt="logo">
+
+    </a>
+    Mousam Developer Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/amit9838/mousam-docs" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mousam-docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to…
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core logic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data flow and threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weather overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-in-three-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design in three decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modules and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deciding-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deciding: decide()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engine-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-window-or-notification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery: window or notification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-change-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to change what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packaging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packaging and release
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#design-in-three-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design in three decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modules and dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deciding-decide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deciding: decide()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engine-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-window-or-notification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery: window or notification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-change-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to change what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/amit9838/mousam-docs/edit/main/docs/overview-architecture.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="weather-overview-architecture">Weather overview architecture<a class="headerlink" href="#weather-overview-architecture" title="Permanent link">&para;</a></h1>
+<p>This page is about how the overview is built: which modules exist, who depends on whom, and what happens from a finished refresh to a sentence on screen. For <em>what the rules say</em>, read <a href="https://github.com/amit9838/mousam/blob/master/docs/overview-rules.md"><code>docs/overview-rules.md</code></a> (the source of truth). For a shorter introduction, see <a href="../overview/">Weather overview</a>.</p>
+<h2 id="design-in-three-decisions">Design in three decisions<a class="headerlink" href="#design-in-three-decisions" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Rules are pure.</strong> A rule reads an <code>OverviewContext</code> built by hand or from models and returns an <code>Insight</code> or <code>None</code>. No GTK, no settings, no clock: "now", the time zone, the units and the wording seed are all in the context. That is why the whole decision logic is unit-tested without a display.</li>
+<li><strong>Deciding is separate from saying.</strong> <code>RuleBook</code> finds what is true. <code>decide()</code> chooses what to open and when. The engine only supplies timing. The window and the notifications only deliver.</li>
+<li><strong>Publish / subscribe.</strong> The engine emits one signal, <code>overview-changed</code>. It does not know who listens.</li>
+</ol>
+<h2 id="modules-and-dependencies">Modules and dependencies<a class="headerlink" href="#modules-and-dependencies" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TB
+    subgraph core["core/overview (no GTK, no settings)"]
+        direction TB
+        CTX[context.py&lt;br&gt;OverviewContext, Clock, Units,&lt;br&gt;HourlySeries, Window, …]
+        HT[hour_tests.py&lt;br&gt;HourTest, HasCode, AtLeast, …]
+        RUL[rules.py&lt;br&gt;Rule, FirstHourRule, RuleBook,&lt;br&gt;combine]
+        INS[insight.py&lt;br&gt;Insight, LEVELS]
+        MSG[messages.py&lt;br&gt;MessageBook, wordings]
+        ANN[announce.py&lt;br&gt;AnnounceMemory, decide,&lt;br&gt;should_notify]
+    end
+    CFG[config.py&lt;br&gt;OVERVIEW_* numbers]
+    ENG[state/overview_engine.py&lt;br&gt;OverviewEngine]
+    STORE[state/weather_store.py]
+    SET[services/settings.py]
+    PILL[ui/sections/current.py&lt;br&gt;the pill]
+    APP[app.py&lt;br&gt;_announce]
+    NOTI[ui/notifications.py]
+
+    RUL --&gt; CTX &amp; HT &amp; INS
+    CTX --&gt; MSG
+    HT --&gt; CTX
+    ANN --&gt; INS
+    core --&gt; CFG
+    ENG --&gt; core
+    ENG --&gt; STORE
+    ENG --&gt; SET
+    PILL --&gt; ENG
+    APP --&gt; ENG
+    APP --&gt; ANN
+    APP --&gt; NOTI</code></pre>
+<p>The usual layer rule applies: <code>core/overview/</code> imports only <code>config.py</code> and other <code>core/</code> code, <code>state/overview_engine.py</code> imports <code>core/</code>, <code>services/</code> and the store, and <code>ui/</code> and <code>app.py</code> import the engine. <code>app.py</code> also imports <code>should_notify</code> from <code>core/overview/announce.py</code>.</p>
+<h2 id="the-data-model">The data model<a class="headerlink" href="#the-data-model" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>classDiagram
+    class OverviewContext {
+        Clock clock
+        Units units
+        HourlySeries hourly
+        SunTimes sun
+        DailyOutlook daily
+        AirSeries air
+        MessageBook messages
+        Window window
+        from_models()
+        first(test)
+    }
+    class Clock { now, tz, use_24h; time(); approx_time() }
+    class Units { imperial; celsius(); kmh() }
+    class HourlySeries { times, codes, temperature, precip_probability, windspeed, ...; value(); hour_near() }
+    class Window { hours, is_day, heading; first(); is_now() }
+    class MessageBook { seed; say(); say_count() }
+    class Rule { &lt;&lt;abstract&gt;&gt; kind, level, topic, icon; evaluate(ctx) }
+    class FirstHourRule { HourTest test; Phrasing phrasing }
+    class HourTest { &lt;&lt;abstract&gt;&gt; }
+    class Phrasing { now key; later key; icon; render() }
+    class Insight { kind, message, level, topic, key, about, when, valid_until, parts, topics, covers; fingerprint }
+    class RuleBook { rules; default(); run(ctx) }
+
+    OverviewContext *-- Clock
+    OverviewContext *-- Units
+    OverviewContext *-- HourlySeries
+    OverviewContext *-- Window
+    OverviewContext *-- MessageBook
+    Rule &lt;|-- FirstHourRule
+    FirstHourRule o-- HourTest
+    FirstHourRule o-- Phrasing
+    RuleBook o-- Rule
+    Rule ..&gt; Insight : returns
+    Rule ..&gt; OverviewContext : reads</code></pre>
+<ul>
+<li><strong><code>OverviewContext.from_models(hourly, daily, air, now, tz, imperial, use_24h, seed)</code></strong> is the only place the real models are read. It copies the data into small dataclasses in the <em>user's units</em>; thresholds in <code>config.py</code> are metric, so rules convert through <code>Units</code> (<code>ctx.units.celsius(v)</code>, <code>ctx.units.kmh(v)</code>). Daily and air data may be missing; a missing series is an empty list.</li>
+<li><strong><code>Window</code></strong> is the part of the forecast the rules look at: by day, now until sunset (at least <code>OVERVIEW_DAY_MIN_HOURS</code> ahead); at night, now until the next sunrise; with no sunrise or sunset, the next <code>OVERVIEW_HOURS</code>. Its <code>heading</code> is "Today" or "Tonight".</li>
+<li><strong><code>Insight</code></strong> is what the engine and everything after it handles. <code>fingerprint</code> (kind, message key, level, the hour it is about) says whether it is the same as before: it changes when the forecast does, not as time passes. A merged insight carries <code>parts</code> (each thing it says), <code>topics</code> (what its sentence names) and <code>covers</code> (what it makes redundant).</li>
+<li><strong>Time is injected.</strong> <code>Clock.approx_time()</code> rounds predicted times more the further ahead they are (<code>OVERVIEW_ROUNDING</code>), and messages always hedge them ("around 5:00 PM"). Only sunrise and sunset use the exact <code>time()</code>.</li>
+<li><strong>Wordings</strong> come from <code>MessageBook</code>. The choice depends only on the seed and the key (<code>random.Random(f"{seed}:{key}")</code>), so the same seed always gives the same text.</li>
+</ul>
+<h2 id="building-a-rule">Building a rule<a class="headerlink" href="#building-a-rule" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    HT[HourTest&lt;br&gt;which hour?] --&gt; FH[FirstHourRule]
+    PH[Phrasing&lt;br&gt;now key + later key] --&gt; FH
+    FH --&gt; RULE[Rule in RuleBook.default]</code></pre>
+<p><code>FirstHourRule("freezing", HasCode(FREEZING_CODES), Phrasing("freezing.now", "freezing.later", ICON_RAIN), level="high", topic="freezing")</code> is a whole rule: it finds the first hour of the window that passes the test and renders the "now" or "later" message. Tests combine with <code>AnyOf</code> / <code>AllOf</code>; <code>AtLeast</code> and <code>Below</code> compare a series to a threshold. Shared ones (<code>IS_WET</code>, <code>IS_DRY</code>, <code>IS_FOGGY</code>, <code>IS_WINDY</code>, <code>IS_VERY_WINDY</code>, <code>IS_SNOW</code>) live in <code>hour_tests.py</code>. Rules that need more than "the first hour that…" (<code>StormRule</code>, <code>PrecipitationRule</code>, <code>SunRule</code>, <code>TomorrowRule</code>, …) subclass <code>Rule</code> directly.</p>
+<h2 id="one-run">One run<a class="headerlink" href="#one-run" title="Permanent link">&para;</a></h2>
+<p><code>OverviewEngine._insights()</code> builds a context and calls <code>RuleBook.default().run(ctx)</code>:</p>
+<pre class="mermaid"><code>flowchart TB
+    A[each Rule.evaluate ctx] --&gt;|Insight or None, errors skipped| B[drop valid_until &lt;= now]
+    B --&gt; C[sort by priority]
+    C --&gt; D[combine]
+    D --&gt; E1[1 TURNING_STORMY&lt;br&gt;rain then storm, same wet spell]
+    E1 --&gt; E2[2 FOLDS&lt;br&gt;a storm already says rain]
+    E2 --&gt; E3[3 TURNING_HEAVY&lt;br&gt;rain then heavy rain, same spell]
+    E3 --&gt; E4[4 COMBINATIONS&lt;br&gt;known pair, now or within OVERVIEW_COMBINE_MINUTES]
+    E4 --&gt; F[list of Insight, most important first]</code></pre>
+<p>Two safety nets: a rule that raises is logged (debug only) and skipped, and if <code>combine()</code> raises, the uncombined insights are returned. If building the context fails, the engine publishes no overview that time.</p>
+<h2 id="deciding-decide">Deciding: <code>decide()</code><a class="headerlink" href="#deciding-decide" title="Permanent link">&para;</a></h2>
+<p><code>decide(insights, memory, showing, now)</code> in <code>core/overview/announce.py</code> is a pure function over <code>AnnounceMemory</code>.</p>
+<pre class="mermaid"><code>flowchart TB
+    S[note_seen: refresh 'last true' of every insight,&lt;br&gt;forget ones unseen for OVERVIEW_FORGET_MINUTES] --&gt; P[pending = insights without calm&lt;br&gt;calm only if nothing else]
+    P --&gt; R[ready = pending that are due&lt;br&gt;news: always due · reminder: when its time has come]
+    R --&gt; G{gap over?&lt;br&gt;OVERVIEW_MIN_GAP_MINUTES since last opening}
+    G -- yes --&gt; O[can_open = ready]
+    G -- no --&gt; X[can_open = ready that skips the gap&lt;br&gt;new extreme news]
+    O &amp; X --&gt; Q{can_open empty?}
+    Q -- no --&gt; OPEN[choose: news first, then level, then priority&lt;br&gt;note_said · reason = news or reminder&lt;br&gt;the others wait their turn]
+    Q -- yes --&gt; SIL[silent update: keep the insight on screen,&lt;br&gt;else the most important · reason = None]
+    OPEN &amp; SIL --&gt; D[Decision: insight, reason, wake_at, topics, waiting]</code></pre>
+<p><code>AnnounceMemory</code> keeps, per fingerprint part, when it was last said, how often, and when it was last true. That is what makes reminders back off (<code>OVERVIEW_REMIND_MINUTES</code> by level, times <code>OVERVIEW_REMIND_BACKOFF</code> each time, capped at <code>OVERVIEW_REMIND_MAX_MINUTES</code>) and why a storm that comes and goes counts once. Low and calm have no reminder time, so they are said once.</p>
+<p><code>wake_at</code> is the next moment something changes: an insight stops being true, a reminder is due, or a waiting insight's gap ends. It is at least one second away.</p>
+<p><code>should_notify(reason, insight)</code> is the second, separate question: news of medium level or above (or on <code>OVERVIEW_NOTIFY_TOPICS</code>, i.e. <code>tomorrow</code>) and reminders of extreme insights may be sent as notifications; a silent update never is.</p>
+<h2 id="the-engine-lifecycle">The engine lifecycle<a class="headerlink" href="#the-engine-lifecycle" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Disabled
+    Disabled --&gt; Waiting: show-overview or show-notifications on
+    Waiting --&gt; Scheduled: store is-ready (new hourly data)
+    Scheduled --&gt; Running: one-shot timer fires
+    Running --&gt; Scheduled: decision has wake_at
+    Running --&gt; Waiting: no wake_at, wait for next refresh
+    Scheduled --&gt; Waiting: store reloads (timer cancelled, memory kept)
+    Waiting --&gt; Reset: another city
+    Scheduled --&gt; Reset: another city
+    Reset --&gt; Waiting
+    Waiting --&gt; Disabled: both settings off
+    Scheduled --&gt; Disabled: both settings off</code></pre>
+<ul>
+<li><strong>Triggers.</strong> <code>weather_store</code> <code>notify::is-ready</code>, and the <code>show-overview</code> / <code>show-notifications</code> settings.</li>
+<li><strong>Timing.</strong> The first run is <code>OVERVIEW_FIRST_DELAY</code> seconds after the first data load (start-up stays fast), later runs <code>OVERVIEW_REFRESH_DELAY</code> after each refresh, and further runs at <code>wake_at</code>. Only one-shot <code>GLib.timeout_add_seconds</code> timers, one at a time. A run is scheduled once per hourly dataset (<code>_scheduled_for</code>), so turning a setting on again doesn't move one that is already scheduled.</li>
+<li><strong>A refresh doesn't count.</strong> While the store reloads, the engine cancels its timer but keeps <code>_memory</code> and the insight on screen (until it stops being true). A refresh, auto-refresh or units change never opens the overview or resets reminders.</li>
+<li><strong>Reset</strong> (<code>_reset</code>) happens on another city or when both settings go off: timer cancelled, memory forgotten, <code>overview-changed</code> emitted with no insight.</li>
+<li><strong>Opening draws a new wording seed.</strong> When <code>decide()</code> returns a reason, the engine draws <code>random.getrandbits(32)</code> and runs the rules a second time (<code>log_steps=False</code>) so the opened insight is phrased with the fresh seed. Silent updates keep the seed, so text never changes under the reader.</li>
+<li><strong>Publishing.</strong> <code>_set()</code> emits <code>overview-changed(announce)</code> only when something changed or it opens. <code>announce</code> is <code>True</code> when it opens (<code>reason</code> is set) and <code>False</code> for a text update.</li>
+</ul>
+<p>Public surface for subscribers: <code>current()</code> (the insight, or <code>None</code> once it is no longer true), <code>heading</code>, <code>reason</code>, <code>topics</code>, <code>enabled()</code>, and <code>note_shown()</code> (the user opened the pill, which counts as saying it).</p>
+<h2 id="delivery-window-or-notification">Delivery: window or notification<a class="headerlink" href="#delivery-window-or-notification" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TB
+    SIG[overview-changed] --&gt; APP[WeatherApplication._on_overview_changed]
+    APP --&gt; WG[notifications.withdraw_gone&lt;br&gt;engine.topics]
+    APP --&gt; AN{announce and insight?}
+    AN -- no --&gt; END[done]
+    AN -- yes --&gt; VIS{is_on_screen&lt;br&gt;main window?}
+    VIS -- yes --&gt; ON{show-overview on?}
+    ON -- yes --&gt; WIN[window: the pill opens]
+    ON -- no --&gt; NO1[nowhere]
+    VIS -- no --&gt; NT{show-notifications on?}
+    NT -- no --&gt; NO2[nowhere]
+    NT -- yes --&gt; SN{should_notify?}
+    SN -- yes --&gt; SEND[OverviewNotifications.send&lt;br&gt;id overview-topic]
+    SN -- no --&gt; NO3[nowhere]</code></pre>
+<p>The pill (<code>CurrentCondition</code>) is an independent subscriber: on <code>map</code> it connects to <code>overview-changed</code> and <code>changed::show-overview</code>, and on <code>unmap</code> it disconnects. It reads <code>current()</code> and <code>heading</code>, colours the heading by level and keeps the message open for <code>insight.show_seconds</code>.</p>
+<p><code>OverviewNotifications</code> keeps <code>{notification id: topics}</code>. It sends one notification per topic (<code>overview-&lt;topic&gt;</code>, with the city as the title and the sentence as the body), withdraws the ones an incoming insight <code>covers</code>, and withdraws anything whose topic is no longer true, when the location changes, when notifications are turned off, and when the main window comes into view.</p>
+<p>The app logs the choice in debug mode: <code>Overview channel: storm (news, extreme) -&gt; notification overview-storm</code>.</p>
+<h2 id="where-to-change-what">Where to change what<a class="headerlink" href="#where-to-change-what" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Change</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tune a number</td>
+<td><code>config.py</code> ("Overview", "Overview rules")</td>
+<td><code>docs/overview-rules.md</code></td>
+</tr>
+<tr>
+<td>reword a message</td>
+<td><code>core/overview/messages.py</code></td>
+<td>same placeholders in every wording; run <code>./update-pot</code></td>
+</tr>
+<tr>
+<td>add a rule for "the first hour that…"</td>
+<td>a <code>FirstHourRule</code> in <code>RuleBook.default()</code>, an <code>HourTest</code> if needed</td>
+<td>message keys, a priority in <code>OVERVIEW_PRIORITIES</code>, the rules doc, a test case</td>
+</tr>
+<tr>
+<td>add a rule that needs more</td>
+<td>a <code>Rule</code> subclass in <code>rules.py</code></td>
+<td>same as above</td>
+</tr>
+<tr>
+<td>merge two messages into one sentence</td>
+<td>an entry in <code>COMBINATIONS</code>, <code>FOLDS</code>, <code>TURNING_STORMY</code> or <code>TURNING_HEAVY</code>, plus its own message key</td>
+<td>never join translated pieces</td>
+</tr>
+<tr>
+<td>change when it opens or reminds</td>
+<td><code>core/overview/announce.py</code>, <code>OVERVIEW_REMIND_*</code>, <code>OVERVIEW_MIN_GAP_MINUTES</code></td>
+<td>rules doc section 6</td>
+</tr>
+<tr>
+<td>change what gets notified</td>
+<td><code>should_notify</code>, <code>OVERVIEW_NOTIFY_TOPICS</code></td>
+<td>rules doc section 7</td>
+</tr>
+<tr>
+<td>change the pill</td>
+<td><code>ui/sections/current.py</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="invariants">Invariants<a class="headerlink" href="#invariants" title="Permanent link">&para;</a></h2>
+<ul>
+<li>An insight is never shown after its <code>valid_until</code>.</li>
+<li>One bad rule never breaks the overview.</li>
+<li>A refresh never opens the pill or resets reminders.</li>
+<li>Only one-shot timers; with both settings off nothing is scheduled or computed.</li>
+<li>The overview is announced in one place at a time (the window or a notification, never both).</li>
+<li>There is no other notification: don't add one per refresh.</li>
+<li>Nothing in <code>core/overview/</code> imports GTK or reads settings.</li>
+</ul>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<p><code>tests/test_overview_rules.py</code> builds an <code>OverviewContext</code> by hand with a fixed <code>Clock</code> and calls <code>RuleBook.default().run(ctx)</code>. <code>decide()</code> and <code>AnnounceMemory</code> are tested the same way, and <code>tests/test_notifications.py</code> covers <code>OverviewNotifications</code> with a fake app.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.tracking", "toc.follow", "content.action.edit", "search.suggest", "content.code.copy", "content.code.select"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
