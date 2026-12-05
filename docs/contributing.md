@@ -67,3 +67,5 @@ for t in tests/test_*.py; do python3 "$t"; done
 ```
 
 Then build, install and run the app, and try your change in light and dark, metric and imperial. Include screenshots for visible changes.
+
+Happy Coding ❤️
